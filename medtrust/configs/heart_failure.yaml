@@ -1,0 +1,76 @@
+# MedTrust demonstration configuration
+# Dataset: UCI Heart Failure Clinical Records (299 patients, 96 deaths)
+# The follow-up variable "time" is intentionally excluded: it is measured
+# after baseline and would leak outcome information into a baseline model.
+
+data:
+  path: ../datasets/heart_failure.csv
+  target: death_event
+  features:
+    - age
+    - anaemia
+    - creatinine_phosphokinase
+    - diabetes
+    - ejection_fraction
+    - high_blood_pressure
+    - platelets
+    - serum_creatinine
+    - serum_sodium
+    - sex
+    - smoking
+  numeric:
+    - age
+    - creatinine_phosphokinase
+    - ejection_fraction
+    - platelets
+    - serum_creatinine
+    - serum_sodium
+  categorical:
+    - anaemia
+    - diabetes
+    - high_blood_pressure
+    - sex
+    - smoking
+  sensitive:
+    - sex
+    - age_group
+  derive:
+    age_group:
+      from: age
+      bins: [0, 60, 120]
+      labels: ["<60", ">=60"]
+      right: false
+  exclude:
+    - time
+  notes: "随访时间 time 被排除，以避免基线预测中的信息泄露。"
+  group_labels:
+    sex:
+      "0": "女性"
+      "1": "男性"
+    age_group:
+      "<60": "＜60岁"
+      ">=60": "≥60岁"
+
+model:
+  name: logistic_regression
+  params:
+    C: 1.0
+
+evaluation:
+  n_splits: 5
+  calibration_fraction: 0.2
+  threshold: 0.5
+  bootstrap: 2000
+  min_group_size: 20
+  min_events: 5
+  importance_repeats: 10
+
+stress:
+  missing: [0.1, 0.2, 0.3]
+  gaussian: [0.1, 0.2]
+
+report:
+  title: "MedTrust 临床可信度档案：心力衰竭死亡风险"
+  output_dir: "reports/heart_failure"
+
+seed: 42

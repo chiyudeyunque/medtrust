@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 140" role="img" aria-label="MedTrust">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f3a5f"/>
+      <stop offset="1" stop-color="#2a9d8f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,12)">
+    <path d="M50 2 L94 18 V58 C94 86 75 106 50 118 C25 106 6 86 6 58 V18 Z"
+          fill="url(#shield)" opacity="0.10" stroke="url(#shield)" stroke-width="4"/>
+    <polyline points="20,64 37,64 45,42 56,86 65,64 80,64"
+              fill="none" stroke="#2a9d8f" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="122" y="82" font-family="Segoe UI, Arial, Helvetica, sans-serif"
+        font-size="54" font-weight="700" fill="#1f3a5f">Med<tspan fill="#2a9d8f">Trust</tspan></text>
+  <text x="124" y="112" font-family="Segoe UI, Arial, Helvetica, sans-serif"
+        font-size="14" letter-spacing="2.4" fill="#64748b">TRUSTWORTHY CLINICAL AI</text>
+</svg>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --navy: #1f3a5f;
+    --navy-2: #2f517d;
+    --teal: #2a9d8f;
+    --amber: #e9c46a;
+    --coral: #e76f51;
+    --ink: #1d2733;
+    --muted: #64748b;
+    --line: #dbe3ec;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65;
+  }
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 22px 48px; }
+  .hero {
+    margin: 0 -22px 26px;
+    padding: 30px 42px 34px;
+    color: #fff;
+    background:
+      radial-gradient(1000px 400px at 90% -10%, rgba(42,157,143,.45), transparent 60%),
+      linear-gradient(135deg, #172b47 0%, #1f3a5f 55%, #274b73 100%);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; }
+  .mark {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+    background: var(--teal); color: #fff; font-size: 12px; font-weight: 800;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 30px; align-items: end; margin-top: 26px; }
+  .eyebrow { font-size: 11px; letter-spacing: .18em; color: #a9c4d8; font-weight: 700; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 10px; letter-spacing: .01em; }
+  .subtitle { margin: 0; color: #d6e3ee; font-size: 14px; }
+  .meta { margin: 14px 0 0; color: #9fb6c9; font-size: 12px; }
+  .verdict {
+    border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 16px 18px;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(4px);
+  }
+  .verdict-label { font-size: 11px; letter-spacing: .12em; color: #b9cfdf; font-weight: 700; }
+  .verdict-text { font-size: 18px; font-weight: 800; margin: 6px 0 7px; }
+  .verdict-note { font-size: 11px; color: #b9cfdf; }
+  .verdict.good { border-color: rgba(42,157,143,.8); }
+  .verdict.warn { border-color: rgba(233,196,106,.9); }
+  .verdict.bad { border-color: rgba(231,111,81,.9); }
+  main { display: grid; gap: 22px; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 26px; box-shadow: 0 8px 24px rgba(31,58,95,.05);
+  }
+  h2 { font-size: 18px; margin: 0 0 4px; color: var(--navy); }
+  .section-kicker { font-size: 11px; letter-spacing: .14em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .section-lead { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+  .trust-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .trust-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfcfe; }
+  .trust-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .trust-head span:first-child { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .badge {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+    font-size: 13px; font-weight: 800; color: #fff; background: var(--muted);
+  }
+  .grade-A .badge { background: var(--teal); }
+  .grade-B .badge { background: #457b9d; }
+  .grade-C .badge { background: var(--amber); color: #4a3b10; }
+  .grade-D .badge { background: var(--coral); }
+  .grade-NA .badge { background: #94a3b8; }
+  .trust-metric { margin: 10px 0 6px; font-size: 12px; color: var(--muted); }
+  .trust-metric b { display: block; font-size: 18px; color: var(--ink); font-weight: 800; }
+  .trust-card p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .status { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--navy); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f7f9fc; color: var(--navy); font-weight: 700; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  .small { font-size: 11.5px; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  figcaption { font-size: 11.5px; color: var(--muted); padding: 8px 4px 2px; }
+  .full { grid-column: 1 / -1; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.ok { background: #e6f4f1; color: #1d7a70; }
+  .pill.warn { background: #fdf3d8; color: #8a6500; }
+  .recommendations { margin: 0; padding-left: 20px; }
+  .recommendations li { margin: 7px 0; }
+  .callout { border-left: 4px solid var(--amber); background: #fffaf0; padding: 12px 16px; border-radius: 8px; font-size: 12.5px; color: #5b4a1d; }
+  .footer { color: var(--muted); font-size: 11.5px; padding: 22px 4px 0; text-align: center; }
+  .footer a { color: var(--navy-2); }
+  @media (max-width: 900px) {
+    .hero-grid, .grid-2, .figure-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 24px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    .hero { margin: 0 0 16px; }
+    section { box-shadow: none; break-inside: avoid; }
+    .figure-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="brand"><span class="mark">MT</span> MedTrust</div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">CLINICAL TRUST PROFILE</div>
+        <h1>{{TITLE}}</h1>
+        <p class="subtitle">{{SUBTITLE}}</p>
+        <p class="meta">{{META}}</p>
+      </div>
+      <div class="verdict {{VERDICT_CLASS}}">
+        <div class="verdict-label">总体判断</div>
+        <div class="verdict-text">{{VERDICT}}</div>
+        <div class="verdict-note">研究原型 · 不构成临床结论</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-kicker">01 · TRUST CARD</div>
+      <h2>五维可信度档案</h2>
+      <p class="section-lead">不以单一综合分替代维度判断；每个维度独立分级，并保留原始指标与置信区间。</p>
+      <div class="trust-grid">{{TRUST_CARDS}}</div>
+    </section>
+
+    <section>
+      <div class="section-kicker">02 · PERFORMANCE</div>
+      <h2>整体性能与校准</h2>
+      <p class="section-lead">原始概率与温度缩放后概率的配对比较。括号内为分层 Bootstrap 95% 置信区间。</p>
+      <table>
+        <thead><tr><th>指标</th><th>原始概率</th><th>温度校准后</th><th>方向</th></tr></thead>
+        <tbody>{{METRICS_ROWS}}</tbody>
+      </table>
+      <p class="small">AUROC/AUPRC 为排序指标，取原始概率；Brier/ECE 与阈值指标取温度校准后概率。校准斜率理想值为 1，截距理想值为 0。</p>
+    </section>
+
+    <section>
+      <div class="section-kicker">03 · DISCRIMINATION</div>
+      <h2>判别力与决策效用</h2>
+      <div class="figure-grid">
+        <figure>{{FIG_ROC}}<figcaption>图 1　ROC 与 Precision-Recall 曲线（温度校准后概率）。</figcaption></figure>
+        <figure>{{FIG_DCA}}<figcaption>图 2　决策曲线分析：模型净获益与“全部干预”“不干预”策略的比较。</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker">04 · CALIBRATION</div>
+      <h2>概率校准</h2>
+      <div class="figure-grid">
+        <figure class="full">{{FIG_CALIBRATION}}<figcaption>图 3　可靠性图与 ECE。误差棒为各风险分箱的 Wilson 95% 区间。</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker">05 · EQUITY</div>
+      <h2>子群公平性</h2>
+      <p class="section-lead">仅将样本量与事件数达到门槛的组纳入“最大组间差”计算；小样本组仍展示，但标记为证据不足。</p>
+      <div class="figure-grid">
+        <figure>{{FIG_SUBGROUPS}}<figcaption>图 4　子群 AUROC 森林图。</figcaption></figure>
+        <figure>
+          <table>
+            <thead><tr><th>属性 / 组</th><th>n</th><th>事件</th><th>AUROC (95% CI)</th><th>灵敏度</th><th>ECE</th></tr></thead>
+            <tbody>{{SUBGROUP_ROWS}}</tbody>
+          </table>
+          <p class="small">灰色行为可靠组；标 * 的组样本或事件数不足，不参与组间差计算。</p>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker">06 · ROBUSTNESS</div>
+      <h2>压力测试</h2>
+      <p class="section-lead">在测试折上模拟随机缺失、测量噪声与尺度漂移；模型与校准器保持不变。</p>
+      <div class="figure-grid">
+        <figure>{{FIG_ROBUSTNESS}}<figcaption>图 5　缺失与噪声扰动下的 AUROC 与 ECE 变化。</figcaption></figure>
+        <figure>
+          <table>
+            <thead><tr><th>场景</th><th>AUROC</th><th>ΔAUROC</th><th>ECE</th><th>ΔECE</th></tr></thead>
+            <tbody>{{STRESS_ROWS}}</tbody>
+          </table>
+          <p class="small">Δ 为相对干净测试集的变化；负值表示性能下降。</p>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker">07 · EXPLAINABILITY</div>
+      <h2>特征重要性</h2>
+      <div class="figure-grid">
+        <figure class="full">{{FIG_IMPORTANCE}}<figcaption>图 6　基于 AUROC 的置换重要性（测试折上的平均下降，误差棒为折间标准差）。</figcaption></figure>
+      </div>
+      <p class="small">置换重要性反映“模型在当前数据上的依赖”，不等同于因果效应；相关特征之间可能出现重要性分摊。</p>
+    </section>
+
+    <section>
+      <div class="section-kicker">08 · RECOMMENDATIONS</div>
+      <h2>改进建议</h2>
+      <ol class="recommendations">{{RECOMMENDATIONS}}</ol>
+    </section>
+
+    <section>
+      <div class="section-kicker">09 · DATA & METHOD</div>
+      <h2>数据、模型与审计口径</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <tbody>{{DATA_ROWS}}</tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <tbody>{{PROTOCOL_ROWS}}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">{{CAVEAT}}</div>
+    </section>
+  </main>
+
+  <div class="footer">
+    {{FOOTER}}
+  </div>
+</div>
+</body>
+</html>
+
