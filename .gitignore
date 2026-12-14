@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# MedTrust outputs
+reports/
+paper/results/
+paper/run_experiment.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use MedTrust in your research, please cite this repository."
+title: "MedTrust: A Multi-dimensional Trustworthiness Audit Toolkit for Clinical Prediction Models"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Jiahong
+year: 2026
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/chiyudeyunque/medtrust"
+keywords:
+  - medical artificial intelligence
+  - clinical prediction model
+  - calibration
+  - fairness
+  - robustness
+  - trustworthy AI
