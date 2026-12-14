@@ -89,7 +89,7 @@ MedTrust audit complete: Logistic regression
   Report       .../reports/heart_failure/report.html
 ```
 
-打开 `reports/heart_failure/report.html`，即可看到自包含的 Trust Card、校准曲线、子群森林图、压力测试与改进建议。报告不依赖任何 CDN 或外部图片。
+打开 `reports/heart_failure/report.html`，即可看到自包含的交互式审计仪表盘：左侧导航切换五个维度，概览页可拖动决策阈值（0.05–0.95），实时重算灵敏度、特异度、PPV、NPV、净获益、混淆矩阵和 ROC 工作点；支持原始/温度校准概率切换、子群筛选、子群表排序、TrustCard 详情抽屉、URL 状态分享、复制摘要和打印。全部使用原生 HTML/CSS/JS，不依赖任何 CDN 或外部图片。
 
 ### 3. 审计自己的模型
 
@@ -145,7 +145,7 @@ print(results["trustcard"]["overall"])
 
 ```text
 reports/heart_failure/
-├── report.html          # 自包含的临床可信度档案
+├── report.html          # 自包含的交互式临床可信度档案
 ├── results.json         # 全部指标、预测、配置、折信息
 ├── overall.csv          # 原始 vs 校准后的整体指标
 ├── subgroups.csv        # 子群指标与组间差
@@ -212,7 +212,7 @@ medtrust/
 │   ├── robustness.py       # 缺失/噪声/尺度漂移
 │   ├── importance.py       # 置换重要性
 │   ├── pipeline.py         # 防泄漏交叉验证与审计编排
-│   ├── report.py           # 自包含 HTML 报告
+│   ├── report.py           # 交互式 HTML 报告与数据注入
 │   ├── plots.py            # 报告与论文图
 │   ├── cli.py              # medtrust audit / demo
 │   ├── configs/            # 示例配置

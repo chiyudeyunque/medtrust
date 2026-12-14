@@ -3,241 +3,1343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}</title>
+<title>{{TITLE}} · MedTrust</title>
 <style>
   :root {
-    --navy: #1f3a5f;
-    --navy-2: #2f517d;
-    --teal: #2a9d8f;
-    --amber: #e9c46a;
-    --coral: #e76f51;
-    --ink: #1d2733;
-    --muted: #64748b;
-    --line: #dbe3ec;
-    --bg: #f4f7fa;
-    --card: #ffffff;
+    --paper: #f3f0e8;
+    --paper-deep: #eae4d7;
+    --card: #fffdf8;
+    --ink: #13211f;
+    --muted: #65736e;
+    --line: #ded8ca;
+    --line-strong: #c9c1b1;
+    --teal: #0f766e;
+    --teal-deep: #0b5f58;
+    --teal-soft: #dcefe9;
+    --amber: #a16207;
+    --amber-soft: #fbf0d2;
+    --coral: #b42318;
+    --coral-soft: #fbe4e1;
+    --navy: #0c1f1d;
+    --white: #ffffff;
+    --shadow: 0 18px 44px rgba(19, 33, 31, .07);
+    --shadow-soft: 0 8px 20px rgba(19, 33, 31, .05);
+    --radius: 18px;
+    --sans: "Inter", "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
-    line-height: 1.65;
-  }
-  .page { max-width: 1120px; margin: 0 auto; padding: 0 22px 48px; }
-  .hero {
-    margin: 0 -22px 26px;
-    padding: 30px 42px 34px;
-    color: #fff;
     background:
-      radial-gradient(1000px 400px at 90% -10%, rgba(42,157,143,.45), transparent 60%),
-      linear-gradient(135deg, #172b47 0%, #1f3a5f 55%, #274b73 100%);
+      radial-gradient(circle at 12% -8%, rgba(15, 118, 110, .08), transparent 32%),
+      linear-gradient(180deg, #f7f4ed 0%, var(--paper) 55%, #efeade 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; }
-  .mark {
-    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
-    background: var(--teal); color: #fff; font-size: 12px; font-weight: 800;
+  button, input, select { font: inherit; }
+  button { color: inherit; }
+  a { color: var(--teal-deep); }
+  [hidden] { display: none !important; }
+  .app { min-height: 100vh; }
+
+  /* ------------------------------------------------------------ sidebar */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 252px;
+    padding: 28px 20px 22px;
+    background: var(--navy);
+    color: #e6efe9;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    z-index: 30;
   }
-  .hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 30px; align-items: end; margin-top: 26px; }
-  .eyebrow { font-size: 11px; letter-spacing: .18em; color: #a9c4d8; font-weight: 700; }
-  h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 10px; letter-spacing: .01em; }
-  .subtitle { margin: 0; color: #d6e3ee; font-size: 14px; }
-  .meta { margin: 14px 0 0; color: #9fb6c9; font-size: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 4px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--teal); color: #fff;
+    font-weight: 800; font-size: 17px; letter-spacing: -.04em;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .brand strong { display: block; font-size: 15px; letter-spacing: .01em; }
+  .brand small { display: block; color: #8fa8a0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+  .nav { display: grid; gap: 5px; }
+  .nav-item {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    border: 0; background: transparent; color: #b9ccc5;
+    padding: 10px 12px; border-radius: 11px; cursor: pointer;
+    text-align: left; font-weight: 600; font-size: 13px;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+  }
+  .nav-item:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .nav-item.active { color: #fff; background: rgba(15, 118, 110, .32); box-shadow: inset 3px 0 0 #4fd1c5; }
+  .nav-item .nav-icon { width: 17px; height: 17px; flex: 0 0 17px; opacity: .9; }
+  .nav-item .nav-number { margin-left: auto; font-family: var(--mono); font-size: 10px; color: #708b82; }
+  .side-meta { border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; display: grid; gap: 12px; }
+  .side-meta div { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; }
+  .side-meta span { color: #829a91; }
+  .side-meta b { color: #dce8e2; font-weight: 600; text-align: right; }
+  .side-actions { margin-top: auto; display: grid; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line-strong); background: var(--white); color: var(--ink);
+    padding: 9px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12px;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+  .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-deep); }
+  .btn-ghost { background: transparent; color: #dce8e2; border-color: rgba(255,255,255,.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); box-shadow: none; }
+  .side-note { color: #6f8980; font-size: 10px; line-height: 1.5; padding: 0 4px; }
+
+  /* --------------------------------------------------------------- main */
+  .main { margin-left: 252px; padding: 0 34px 42px; max-width: 1320px; min-width: 0; }
+  .topbar, .topbar > div, .score-strip, .score-card, .control-card, .explorer, .chart-panel { min-width: 0; }
+  .topbar { display: flex; justify-content: space-between; gap: 30px; align-items: flex-end; padding: 40px 0 24px; }
+  .eyebrow { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-deep); font-weight: 800; }
+  h1 { margin: 7px 0 8px; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -.035em; font-weight: 800; max-width: 820px; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .chip { border: 1px solid var(--line); background: rgba(255,255,255,.7); color: #42514c; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-family: var(--mono); }
   .verdict {
-    border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 16px 18px;
-    background: rgba(255,255,255,.08); backdrop-filter: blur(4px);
+    flex: 0 0 292px; background: var(--card); border: 1px solid var(--line);
+    border-left: 5px solid var(--teal); border-radius: 16px; padding: 16px 18px;
+    box-shadow: var(--shadow-soft);
   }
-  .verdict-label { font-size: 11px; letter-spacing: .12em; color: #b9cfdf; font-weight: 700; }
-  .verdict-text { font-size: 18px; font-weight: 800; margin: 6px 0 7px; }
-  .verdict-note { font-size: 11px; color: #b9cfdf; }
-  .verdict.good { border-color: rgba(42,157,143,.8); }
-  .verdict.warn { border-color: rgba(233,196,106,.9); }
-  .verdict.bad { border-color: rgba(231,111,81,.9); }
-  main { display: grid; gap: 22px; }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 24px 26px; box-shadow: 0 8px 24px rgba(31,58,95,.05);
+  .verdict.bad { border-left-color: var(--coral); }
+  .verdict.warn { border-left-color: var(--amber); }
+  .verdict.good { border-left-color: var(--teal); }
+  .verdict-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+  .verdict-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .verdict.bad .verdict-dot { background: var(--coral); }
+  .verdict.warn .verdict-dot { background: var(--amber); }
+  .verdict.good .verdict-dot { background: var(--teal); }
+  .verdict-value { font-size: 21px; font-weight: 800; line-height: 1.35; margin: 7px 0 4px; letter-spacing: -.02em; }
+  .verdict-grades { display: flex; gap: 5px; margin: 8px 0 7px; }
+  .mini-grade { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 10px; font-weight: 800; color: #fff; background: #7b8a85; }
+  .mini-grade.g-A { background: var(--teal); }
+  .mini-grade.g-B { background: #457b9d; }
+  .mini-grade.g-C { background: var(--amber); }
+  .mini-grade.g-D { background: var(--coral); }
+  .verdict-note { color: var(--muted); font-size: 10.5px; }
+
+  /* -------------------------------------------------------------- cards */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px;
   }
-  h2 { font-size: 18px; margin: 0 0 4px; color: var(--navy); }
-  .section-kicker { font-size: 11px; letter-spacing: .14em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-  .section-lead { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
-  .trust-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .trust-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfcfe; }
-  .trust-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .trust-head span:first-child { font-size: 13px; font-weight: 700; color: var(--navy); }
-  .badge {
-    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
-    font-size: 13px; font-weight: 800; color: #fff; background: var(--muted);
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; margin-bottom: 18px; }
+  h2 { margin: 4px 0 3px; font-size: 21px; letter-spacing: -.02em; line-height: 1.25; }
+  h3 { margin: 0 0 3px; font-size: 14px; letter-spacing: -.01em; }
+  .card p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+  .card .lead { max-width: 780px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 11px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  /* -------------------------------------------------------- trust cards */
+  .score-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .score-card {
+    position: relative; overflow: hidden; text-align: left; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+    padding: 16px 15px 13px; box-shadow: var(--shadow-soft);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .grade-A .badge { background: var(--teal); }
-  .grade-B .badge { background: #457b9d; }
-  .grade-C .badge { background: var(--amber); color: #4a3b10; }
-  .grade-D .badge { background: var(--coral); }
-  .grade-NA .badge { background: #94a3b8; }
-  .trust-metric { margin: 10px 0 6px; font-size: 12px; color: var(--muted); }
-  .trust-metric b { display: block; font-size: 18px; color: var(--ink); font-weight: 800; }
-  .trust-card p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
-  .status { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--navy); }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  .score-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grade-color, var(--teal)); }
+  .score-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .score-card:focus-visible { outline: 3px solid rgba(15,118,110,.35); outline-offset: 2px; }
+  .score-card.grade-A { --grade-color: var(--teal); }
+  .score-card.grade-B { --grade-color: #457b9d; }
+  .score-card.grade-C { --grade-color: var(--amber); }
+  .score-card.grade-D { --grade-color: var(--coral); }
+  .score-card.grade-NA { --grade-color: #7b8a85; }
+  .score-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .score-label { font-size: 11.5px; font-weight: 800; color: #34423e; }
+  .grade-badge { display: inline-grid; place-items: center; min-width: 25px; height: 25px; padding: 0 6px; border-radius: 7px; color: #fff; font-size: 11px; font-weight: 800; background: var(--grade-color, #7b8a85); }
+  .grade-badge.g-A { background: var(--teal); }
+  .grade-badge.g-B { background: #457b9d; }
+  .grade-badge.g-C { background: var(--amber); }
+  .grade-badge.g-D { background: var(--coral); }
+  .grade-badge.g-NA { background: #7b8a85; }
+  .score-value { font-family: var(--mono); font-size: 25px; font-weight: 700; letter-spacing: -.04em; margin: 10px 0 0; line-height: 1; }
+  .score-metric { color: var(--muted); font-size: 10px; margin-top: 4px; }
+  .score-message { color: #53625d; font-size: 10.5px; line-height: 1.5; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .score-arrow { display: block; color: var(--teal-deep); font-size: 10px; font-weight: 800; margin-top: 9px; }
+
+  /* ------------------------------------------------------------- tabs */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---------------------------------------------------------- explorer */
+  .control-card { background: #fffcf5; }
+  .segmented { display: inline-flex; padding: 3px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; gap: 2px; }
+  .segmented button { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .segmented button.active { background: var(--white); color: var(--ink); box-shadow: 0 2px 8px rgba(19,33,31,.08); }
+  .explorer { display: grid; grid-template-columns: 1.02fr .98fr; gap: 26px; align-items: start; }
+  .control-stack { display: grid; gap: 17px; }
+  .field-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .field label { font-size: 11px; font-weight: 800; color: #34423e; }
+  .field output { font-family: var(--mono); font-size: 25px; font-weight: 700; color: var(--teal-deep); letter-spacing: -.04em; }
+  input[type="range"] { width: 100%; height: 7px; appearance: none; border-radius: 999px; background: linear-gradient(90deg, var(--teal) 0%, var(--teal) 50%, #d9d2c3 50%, #d9d2c3 100%); outline: none; }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 21px; height: 21px; border-radius: 50%; background: var(--white); border: 5px solid var(--teal); box-shadow: 0 2px 8px rgba(19,33,31,.2); cursor: grab; }
+  input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--white); border: 5px solid var(--teal); cursor: grab; }
+  .preset-row { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .preset { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 3px 8px; border-radius: 6px; font-family: var(--mono); font-size: 10px; cursor: pointer; }
+  .preset:hover, .preset.active { background: var(--teal-soft); border-color: #a7d4ca; color: var(--teal-deep); }
+  select { width: 100%; border: 1px solid var(--line); background: var(--white); padding: 9px 10px; border-radius: 9px; color: var(--ink); font-size: 12px; }
+  .hint { color: var(--muted); font-size: 10.5px; margin: 5px 0 0; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .metric-tile { background: var(--paper); border: 1px solid #e5dfd2; border-radius: 10px; padding: 10px 10px 8px; min-height: 74px; }
+  .metric-tile span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .metric-value { display: block; font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: -.04em; margin: 3px 0 1px; }
+  .metric-delta { display: block; font-size: 9.5px; color: var(--muted); min-height: 12px; }
+  .metric-delta.up { color: var(--teal-deep); }
+  .metric-delta.down { color: var(--coral); }
+  .confusion { display: grid; grid-template-columns: 72px 1fr 1fr; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+  .confusion > div { padding: 7px 9px; font-size: 10px; border-bottom: 1px solid var(--line); background: #fbf8f1; }
+  .confusion > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .confusion .matrix-head { color: var(--muted); font-weight: 700; }
+  .confusion .row-label { color: var(--muted); font-weight: 700; display: flex; align-items: center; }
+  .confusion .cell { font-family: var(--mono); font-size: 17px; font-weight: 700; text-align: center; }
+  .confusion .cell small { display: block; font-family: var(--sans); font-size: 9px; color: var(--muted); font-weight: 600; }
+  .confusion .tp { background: #f4fbf8; color: var(--teal-deep); }
+  .confusion .tn { background: #f7f9f5; color: #315b3e; }
+  .confusion .fp { background: #fff8ef; color: var(--amber); }
+  .confusion .fn { background: #fff6f4; color: var(--coral); }
+
+  /* ------------------------------------------------------------ charts */
+  .chart-panel { background: #fcfaf4; border: 1px solid #e7e1d5; border-radius: 14px; padding: 15px; min-width: 0; }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .chart-head p { margin: 2px 0 0; color: var(--muted); font-size: 10.5px; }
+  .chart-legend { color: var(--muted); font-size: 10px; font-family: var(--mono); white-space: nowrap; }
+  .chart-panel svg { display: block; width: 100%; height: auto; touch-action: none; }
+  .chart-note { color: var(--muted); font-size: 10.5px; margin: 7px 0 0; min-height: 17px; }
+  .chart-tick { font-family: var(--mono); font-size: 9px; fill: #87928c; }
+  .chart-label { font-size: 10px; fill: #65736e; }
+  .grid-line { stroke: #e7e1d5; stroke-width: 1; }
+  .axis-line { stroke: #bdb4a3; stroke-width: 1; }
+  .roc-line { fill: none; stroke: var(--teal); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .roc-chance { stroke: #a8a294; stroke-width: 1; stroke-dasharray: 4 4; }
+  .roc-marker { fill: var(--coral); stroke: #fff; stroke-width: 3; filter: drop-shadow(0 2px 3px rgba(0,0,0,.15)); }
+  .roc-label { font-family: var(--mono); font-size: 9px; fill: var(--coral); font-weight: 700; }
+  .cal-line { fill: none; stroke: var(--teal); stroke-width: 2.2; }
+  .cal-point { fill: var(--card); stroke: var(--teal); stroke-width: 2; }
+  .cal-ci { stroke: #a9cfc7; stroke-width: 1.2; }
+  .equity-bar { fill: var(--teal); opacity: .9; }
+  .equity-bar.low { fill: #9aa5a1; opacity: .5; }
+  .equity-baseline { stroke: #6a7772; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .equity-label { font-size: 10px; fill: #4d5b56; }
+  .equity-value { font-family: var(--mono); font-size: 9.5px; fill: #4d5b56; }
+  .chart-tooltip { position: fixed; z-index: 100; pointer-events: none; background: #13211f; color: #f5f8f6; font-size: 10.5px; line-height: 1.55; padding: 7px 9px; border-radius: 7px; box-shadow: 0 8px 20px rgba(0,0,0,.22); max-width: 230px; }
+  .chart-tooltip b { color: #8fe0d4; }
+  .tradeoff { margin-top: 13px; border-top: 1px solid #e7e1d5; padding-top: 10px; }
+  .tradeoff-head, .tradeoff-row { display: grid; grid-template-columns: 48px 1fr 1fr 1fr 1fr; gap: 6px; align-items: center; }
+  .tradeoff-head { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 0 5px; }
+  .tradeoff-row { font-family: var(--mono); font-size: 10px; color: #4d5b56; padding: 4px 0; border-top: 1px dotted #ece6d9; }
+  .tradeoff-row:first-of-type { border-top: 0; }
+  .tradeoff-row.active { color: var(--teal-deep); font-weight: 700; }
+  .tradeoff-row.active span:first-child { color: var(--coral); }
+  .tradeoff-row span { text-align: right; }
+  .tradeoff-row span:first-child { text-align: left; }
+
+  /* ---------------------------------------------------------- stat cards */
+  .stat-stack { display: grid; gap: 9px; align-content: start; }
+  .stat-card { border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; background: var(--paper); }
+  .stat-card span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .stat-card b { display: block; font-family: var(--mono); font-size: 21px; line-height: 1.25; letter-spacing: -.04em; margin-top: 2px; }
+  .stat-card small { display: block; color: var(--muted); font-size: 9.5px; margin-top: 1px; }
+  .cal-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
+  .callout { border: 1px solid #e4dccb; background: #fbf8f0; border-radius: 12px; padding: 14px 15px; font-size: 11.5px; color: #4c5a55; }
+  .callout.danger { border-color: #efc9c3; background: #fff7f5; color: #6d2b23; }
+  .callout strong { color: var(--ink); }
+  .callout .big { display: block; font-family: var(--mono); font-size: 27px; line-height: 1.1; letter-spacing: -.05em; margin: 5px 0 3px; color: var(--coral); }
+  .callout.danger .big { color: var(--coral); }
+
+  /* ------------------------------------------------------------- tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 11px; border-bottom: 1px solid #ece6d9; text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  th { background: #f7f9fc; color: var(--navy); font-weight: 700; font-size: 12px; }
-  tr:last-child td { border-bottom: none; }
-  .small { font-size: 11.5px; color: var(--muted); }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; }
-  figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
-  figcaption { font-size: 11.5px; color: var(--muted); padding: 8px 4px 2px; }
-  .full { grid-column: 1 / -1; }
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-  .pill.ok { background: #e6f4f1; color: #1d7a70; }
-  .pill.warn { background: #fdf3d8; color: #8a6500; }
-  .recommendations { margin: 0; padding-left: 20px; }
-  .recommendations li { margin: 7px 0; }
-  .callout { border-left: 4px solid var(--amber); background: #fffaf0; padding: 12px 16px; border-radius: 8px; font-size: 12.5px; color: #5b4a1d; }
-  .footer { color: var(--muted); font-size: 11.5px; padding: 22px 4px 0; text-align: center; }
-  .footer a { color: var(--navy-2); }
-  @media (max-width: 900px) {
-    .hero-grid, .grid-2, .figure-grid { grid-template-columns: 1fr; }
-    .trust-grid { grid-template-columns: 1fr 1fr; }
-    .hero { padding: 24px; }
+  th { position: sticky; top: 0; z-index: 1; background: #f8f4ea; color: #56635e; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; font-weight: 800; cursor: pointer; user-select: none; }
+  th:hover { color: var(--teal-deep); }
+  th .sort-arrow { font-size: 9px; margin-left: 3px; color: var(--teal); }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #fbf7ee; }
+  tbody tr.selected { background: var(--teal-soft); }
+  tbody tr.low-evidence { color: #87928c; }
+  .tag { display: inline-block; border-radius: 999px; padding: 2px 7px; font-size: 9px; font-weight: 800; }
+  .tag.ok { background: var(--teal-soft); color: var(--teal-deep); }
+  .tag.low { background: #eee9dd; color: #7a8580; }
+  .tag.danger { background: var(--coral-soft); color: var(--coral); }
+  .delta-pos { color: var(--teal-deep); font-weight: 700; }
+  .delta-neg { color: var(--coral); font-weight: 700; }
+  .delta-neutral { color: var(--muted); }
+
+  /* --------------------------------------------------- findings & lists */
+  .finding { display: grid; grid-template-columns: 28px 1fr; gap: 9px; padding: 11px 0; border-bottom: 1px solid #ece6d9; }
+  .finding:last-child { border-bottom: 0; }
+  .finding-num { font-family: var(--mono); font-size: 10px; color: var(--teal-deep); font-weight: 800; padding-top: 3px; }
+  .finding p { margin: 0; color: #4d5b56; font-size: 11.5px; }
+  .finding strong { color: var(--ink); }
+  .rec-list { margin: 0; padding-left: 19px; color: #4d5b56; font-size: 11.5px; }
+  .rec-list li { margin: 8px 0; padding-left: 3px; }
+  .figure { display: block; width: 100%; height: auto; border: 1px solid #e7e1d5; border-radius: 11px; background: #fff; }
+
+  /* ----------------------------------------------------------- importance */
+  .importance-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
+  .imp-row { display: grid; grid-template-columns: 128px 1fr 54px; gap: 9px; align-items: center; padding: 7px 0; border-bottom: 1px solid #ece6d9; }
+  .imp-row:last-child { border-bottom: 0; }
+  .imp-name { font-size: 10.5px; color: #42514c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .imp-track { height: 8px; background: #ebe5d8; border-radius: 999px; overflow: hidden; }
+  .imp-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+  .imp-value { font-family: var(--mono); font-size: 10px; color: var(--teal-deep); text-align: right; }
+
+  /* ------------------------------------------------------------- drawer */
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(8, 20, 18, .38); z-index: 80; backdrop-filter: blur(2px); }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100vh; width: min(430px, 94vw);
+    background: var(--card); z-index: 90; padding: 24px;
+    transform: translateX(102%); transition: transform .25s ease;
+    box-shadow: -20px 0 50px rgba(8,20,18,.18); overflow-y: auto;
+    border-top: 5px solid var(--teal);
+  }
+  .drawer.grade-B { border-top-color: #457b9d; }
+  .drawer.grade-C { border-top-color: var(--amber); }
+  .drawer.grade-D { border-top-color: var(--coral); }
+  .drawer.grade-NA { border-top-color: #7b8a85; }
+  .drawer.open { transform: translateX(0); }
+  .drawer-top { display: flex; justify-content: space-between; align-items: center; }
+  .drawer-close { border: 1px solid var(--line); background: transparent; width: 31px; height: 31px; border-radius: 8px; cursor: pointer; font-size: 18px; line-height: 1; color: var(--muted); }
+  .drawer h2 { margin-top: 18px; font-size: 26px; }
+  .drawer-grade-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; }
+  .drawer-metric { font-family: var(--mono); color: var(--muted); font-size: 12px; }
+  .drawer p { color: #4d5b56; font-size: 12.5px; margin: 0 0 14px; }
+  .drawer-guidance { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }
+  .drawer-guidance h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--teal-deep); margin: 0; }
+  .drawer-guidance p { margin: 0; }
+  .drawer .btn { margin-top: 18px; }
+
+  /* -------------------------------------------------------------- toast */
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 12px); background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 9px; font-size: 11.5px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .footer { color: var(--muted); font-size: 10.5px; padding: 16px 3px 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .footer a { color: var(--teal-deep); text-decoration: none; border-bottom: 1px dotted #9fc9c1; }
+  .no-scroll { overflow: hidden; }
+
+  /* ---------------------------------------------------------- responsive */
+  @media (max-width: 1180px) {
+    .score-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .explorer { grid-template-columns: 1fr; }
+    .explorer .chart-panel { order: -1; }
+  }
+  @media (max-width: 980px) {
+    .sidebar { position: relative; inset: auto; width: 100%; max-width: 100vw; height: auto; padding: 14px 16px; flex-direction: row; align-items: center; gap: 16px; overflow-x: auto; }
+    .brand { flex: 0 0 auto; }
+    .brand small { display: none; }
+    .nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+    .nav-item { width: auto; white-space: nowrap; padding: 8px 10px; }
+    .nav-item .nav-number { display: none; }
+    .side-meta, .side-note { display: none; }
+    .side-actions { display: flex; margin: 0; flex: 0 0 auto; }
+    .side-actions .btn { white-space: nowrap; }
+    .main { margin-left: 0; padding: 0 17px 30px; }
+    .topbar { flex-direction: column; align-items: stretch; padding-top: 24px; }
+    .verdict { flex: none; }
+  }
+  @media (max-width: 760px) {
+    .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col, .cal-grid, .equity-grid, .importance-grid { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: 17px; border-radius: 14px; }
+    .card-head { flex-direction: column; gap: 10px; }
+    .score-value { font-size: 22px; }
+    .confusion { grid-template-columns: 62px 1fr 1fr; }
+    .side-actions .btn:first-child { display: none; }
+  }
+  @media (max-width: 600px) {
+    .score-strip { grid-template-columns: 1fr; }
+    .side-actions { display: none; }
+    .topbar h1 { font-size: 30px; }
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .nav-item span.nav-text { display: none; }
+    .nav-item { padding: 9px; }
+    .nav-item .nav-icon { width: 18px; height: 18px; }
   }
   @media print {
     body { background: #fff; }
-    .page { max-width: none; padding: 0; }
-    .hero { margin: 0 0 16px; }
-    section { box-shadow: none; break-inside: avoid; }
-    .figure-grid { grid-template-columns: 1fr; }
+    .sidebar, .side-actions, .segmented, .preset-row, .field, .chart-tooltip, .drawer, .drawer-overlay, .toast { display: none !important; }
+    .main { margin: 0; padding: 0; max-width: none; }
+    .tab-panel { display: none !important; }
+    .tab-panel.active { display: block !important; }
+    .card, .score-card { box-shadow: none; break-inside: avoid; }
+    .topbar { padding-top: 0; }
+    .score-strip { grid-template-columns: repeat(5, 1fr); }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="hero">
-    <div class="brand"><span class="mark">MT</span> MedTrust</div>
-    <div class="hero-grid">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <div><strong>MedTrust</strong><small>Clinical Trust Profile</small></div>
+    </div>
+    <nav class="nav" aria-label="报告导航">
+      <button class="nav-item active" data-tab="overview">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="nav-text">总览</span><span class="nav-number">01</span>
+      </button>
+      <button class="nav-item" data-tab="calibration">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg>
+        <span class="nav-text">校准</span><span class="nav-number">02</span>
+      </button>
+      <button class="nav-item" data-tab="equity">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 14h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/></svg>
+        <span class="nav-text">子群公平</span><span class="nav-number">03</span>
+      </button>
+      <button class="nav-item" data-tab="robustness">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+        <span class="nav-text">鲁棒性</span><span class="nav-number">04</span>
+      </button>
+      <button class="nav-item" data-tab="explainability">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8 11h6M11 8v6"/></svg>
+        <span class="nav-text">可解释性</span><span class="nav-number">05</span>
+      </button>
+    </nav>
+    <div class="side-meta">
+      <div><span>模型</span><b id="side-model">—</b></div>
+      <div><span>数据集</span><b id="side-dataset">—</b></div>
+      <div><span>样本 / 事件</span><b id="side-n">—</b></div>
+      <div><span>生成时间</span><b id="side-time">—</b></div>
+    </div>
+    <div class="side-actions">
+      <button class="btn btn-ghost" id="copy-btn" type="button">复制审计摘要</button>
+      <button class="btn btn-ghost" id="print-btn" type="button">打印 / 导出 PDF</button>
+    </div>
+    <div class="side-note">研究原型 · 不构成临床结论。<br>所有指标由本地数据计算，不上传任何患者信息。</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
       <div>
-        <div class="eyebrow">CLINICAL TRUST PROFILE</div>
+        <div class="eyebrow">MEDTRUST / CLINICAL TRUST PROFILE</div>
         <h1>{{TITLE}}</h1>
         <p class="subtitle">{{SUBTITLE}}</p>
-        <p class="meta">{{META}}</p>
+        <div class="chip-row" id="meta-chips"></div>
       </div>
-      <div class="verdict {{VERDICT_CLASS}}">
-        <div class="verdict-label">总体判断</div>
-        <div class="verdict-text">{{VERDICT}}</div>
+      <div class="verdict" id="verdict">
+        <div class="verdict-top"><span>总体判断</span><span class="verdict-dot"></span></div>
+        <div class="verdict-value" id="verdict-value">—</div>
+        <div class="verdict-grades" id="verdict-grades"></div>
         <div class="verdict-note">研究原型 · 不构成临床结论</div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section>
-      <div class="section-kicker">01 · TRUST CARD</div>
-      <h2>五维可信度档案</h2>
-      <p class="section-lead">不以单一综合分替代维度判断；每个维度独立分级，并保留原始指标与置信区间。</p>
-      <div class="trust-grid">{{TRUST_CARDS}}</div>
-    </section>
+    <section class="score-strip" id="trust-grid" aria-label="五维可信度"></section>
 
-    <section>
-      <div class="section-kicker">02 · PERFORMANCE</div>
-      <h2>整体性能与校准</h2>
-      <p class="section-lead">原始概率与温度缩放后概率的配对比较。括号内为分层 Bootstrap 95% 置信区间。</p>
-      <table>
-        <thead><tr><th>指标</th><th>原始概率</th><th>温度校准后</th><th>方向</th></tr></thead>
-        <tbody>{{METRICS_ROWS}}</tbody>
-      </table>
-      <p class="small">AUROC/AUPRC 为排序指标，取原始概率；Brier/ECE 与阈值指标取温度校准后概率。校准斜率理想值为 1，截距理想值为 0。</p>
-    </section>
+    <!-- ============================================================ OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <section class="card control-card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">01 / INTERACTIVE AUDIT</div>
+            <h2>决策阈值探索器</h2>
+            <p class="lead">拖动阈值，观察灵敏度、特异度、混淆矩阵和 ROC 工作点如何变化。所有数字由当前样本实时计算。</p>
+          </div>
+          <div class="segmented" id="prob-toggle" aria-label="概率类型">
+            <button type="button" data-prob="raw">原始概率</button>
+            <button type="button" data-prob="calibrated" class="active">温度校准</button>
+          </div>
+        </div>
+        <div class="explorer">
+          <div class="control-stack">
+            <div class="field">
+              <div class="field-head"><label for="threshold">决策阈值</label><output id="threshold-value">0.50</output></div>
+              <input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.50" aria-label="决策阈值">
+              <div class="preset-row" id="presets">
+                <button type="button" class="preset" data-t="0.2">0.20</button>
+                <button type="button" class="preset" data-t="0.3">0.30</button>
+                <button type="button" class="preset" data-t="0.4">0.40</button>
+                <button type="button" class="preset active" data-t="0.5">0.50</button>
+                <button type="button" class="preset" data-t="0.6">0.60</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="group-select">子群筛选</label>
+              <select id="group-select"></select>
+              <p class="hint">切换到某个子群，指标、混淆矩阵和 ROC 会同步更新。</p>
+            </div>
+            <div class="metric-grid" aria-live="polite">
+              <div class="metric-tile" data-metric="sensitivity"><span>灵敏度</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+              <div class="metric-tile" data-metric="specificity"><span>特异度</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+              <div class="metric-tile" data-metric="ppv"><span>PPV</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+              <div class="metric-tile" data-metric="npv"><span>NPV</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+              <div class="metric-tile" data-metric="alert"><span>报警率</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+              <div class="metric-tile" data-metric="netbenefit"><span>净获益</span><b class="metric-value">—</b><small class="metric-delta"></small></div>
+            </div>
+            <div class="confusion" id="confusion" aria-label="混淆矩阵">
+              <div class="matrix-head"></div><div class="matrix-head">预测阳性</div><div class="matrix-head">预测阴性</div>
+              <div class="row-label">实际阳性</div><div class="cell tp" id="tp">—<small>TP</small></div><div class="cell fn" id="fn">—<small>FN</small></div>
+              <div class="row-label">实际阴性</div><div class="cell fp" id="fp">—<small>FP</small></div><div class="cell tn" id="tn">—<small>TN</small></div>
+            </div>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-head">
+              <div><h3>ROC 工作点</h3><p>圆点会随阈值沿曲线移动；悬停查看坐标。</p></div>
+              <span class="chart-legend">TPR / FPR</span>
+            </div>
+            <svg id="roc-svg" viewBox="0 0 560 340" role="img" aria-label="ROC 曲线"></svg>
+            <p class="chart-note" id="roc-note"></p>
+            <div class="tradeoff" id="threshold-table" aria-label="阈值权衡表"></div>
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <div class="section-kicker">03 · DISCRIMINATION</div>
-      <h2>判别力与决策效用</h2>
-      <div class="figure-grid">
-        <figure>{{FIG_ROC}}<figcaption>图 1　ROC 与 Precision-Recall 曲线（温度校准后概率）。</figcaption></figure>
-        <figure>{{FIG_DCA}}<figcaption>图 2　决策曲线分析：模型净获益与“全部干预”“不干预”策略的比较。</figcaption></figure>
+      <div class="two-col">
+        <section class="card">
+          <div class="eyebrow">02 / FINDINGS</div>
+          <h2>三个关键发现</h2>
+          <div id="findings"></div>
+        </section>
+        <section class="card">
+          <div class="eyebrow">03 / NEXT STEPS</div>
+          <h2>改进建议</h2>
+          <ol id="recommendations" class="rec-list"></ol>
+        </section>
       </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">04 / CLINICAL UTILITY</div><h2>决策曲线</h2><p>模型净获益相对于“全部干预”和“不干预”的位置。</p></div>
+          <span class="tag ok">DCA</span>
+        </div>
+        <img class="figure" src="{{FIG_DCA}}" alt="Decision curve analysis">
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">05 / PROTOCOL</div>
+        <h2>数据与方法</h2>
+        <div class="table-wrap" style="margin-top:12px"><table><tbody id="method-body"></tbody></table></div>
+      </section>
     </section>
 
-    <section>
-      <div class="section-kicker">04 · CALIBRATION</div>
-      <h2>概率校准</h2>
-      <div class="figure-grid">
-        <figure class="full">{{FIG_CALIBRATION}}<figcaption>图 3　可靠性图与 ECE。误差棒为各风险分箱的 Wilson 95% 区间。</figcaption></figure>
-      </div>
+    <!-- ========================================================= CALIBRATION -->
+    <section class="tab-panel" id="tab-calibration">
+      <section class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">02 / CALIBRATION</div><h2>概率校准</h2><p>可靠性图：横轴是预测风险，纵轴是实际事件率；越靠近对角线越好。</p></div>
+          <div class="segmented" id="prob-toggle-cal" aria-label="概率类型">
+            <button type="button" data-prob="raw">原始概率</button>
+            <button type="button" data-prob="calibrated" class="active">温度校准</button>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="chart-panel">
+            <div class="chart-head"><div><h3>Reliability diagram</h3><p>误差棒为 Wilson 95% 区间；点的大小表示分箱样本量。</p></div><span class="chart-legend">10 quantile bins</span></div>
+            <svg id="cal-svg" viewBox="0 0 560 340" role="img" aria-label="校准可靠性图"></svg>
+            <p class="chart-note" id="cal-note"></p>
+          </div>
+          <div class="stat-stack" id="cal-stats"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="eyebrow">HOW TO READ</div>
+        <h2>ECE 与校准斜率的区别</h2>
+        <p class="lead">ECE 衡量分箱后的平均偏差，正负偏差可能相互抵消；校准斜率通过拟合“结局对预测 logit”的 logistic 模型，衡量整个风险谱上的压缩或扩张。一个模型可以“平均看起来很准”，但斜率明显偏离 1。温度缩放只调整概率尺度，不改变排序，也不能修复子群之间的排序差异。</p>
+      </section>
     </section>
 
-    <section>
-      <div class="section-kicker">05 · EQUITY</div>
-      <h2>子群公平性</h2>
-      <p class="section-lead">仅将样本量与事件数达到门槛的组纳入“最大组间差”计算；小样本组仍展示，但标记为证据不足。</p>
-      <div class="figure-grid">
-        <figure>{{FIG_SUBGROUPS}}<figcaption>图 4　子群 AUROC 森林图。</figcaption></figure>
-        <figure>
-          <table>
-            <thead><tr><th>属性 / 组</th><th>n</th><th>事件</th><th>AUROC (95% CI)</th><th>灵敏度</th><th>ECE</th></tr></thead>
-            <tbody>{{SUBGROUP_ROWS}}</tbody>
+    <!-- ============================================================== EQUITY -->
+    <section class="tab-panel" id="tab-equity">
+      <section class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">03 / EQUITY</div><h2>子群公平性</h2><p>固定阈值下，各子群的灵敏度、AUROC 和校准误差。选择子群可联动上方指标与 ROC。</p></div>
+          <select id="equity-group-select" style="max-width:250px" aria-label="子群筛选"></select>
+        </div>
+        <div class="equity-grid">
+          <div class="chart-panel">
+            <div class="chart-head"><div><h3>灵敏度 by subgroup</h3><p>虚线为总体灵敏度；灰色表示证据不足。</p></div><span class="chart-legend">threshold</span></div>
+            <svg id="equity-svg" viewBox="0 0 560 360" role="img" aria-label="子群灵敏度"></svg>
+            <p class="chart-note" id="equity-note"></p>
+          </div>
+          <div class="callout" id="equity-summary"></div>
+        </div>
+        <div class="table-wrap" style="margin-top:16px">
+          <table id="subgroup-table">
+            <thead></thead>
+            <tbody id="subgroup-body"></tbody>
           </table>
-          <p class="small">灰色行为可靠组；标 * 的组样本或事件数不足，不参与组间差计算。</p>
-        </figure>
-      </div>
+        </div>
+        <p class="small muted" style="margin-top:8px">点击表头排序；点击行可切换子群。n&lt;20 或事件数&lt;5 的组标记为“证据不足”，不参与最大组间差。</p>
+      </section>
     </section>
 
-    <section>
-      <div class="section-kicker">06 · ROBUSTNESS</div>
-      <h2>压力测试</h2>
-      <p class="section-lead">在测试折上模拟随机缺失、测量噪声与尺度漂移；模型与校准器保持不变。</p>
-      <div class="figure-grid">
-        <figure>{{FIG_ROBUSTNESS}}<figcaption>图 5　缺失与噪声扰动下的 AUROC 与 ECE 变化。</figcaption></figure>
-        <figure>
+    <!-- ========================================================== ROBUSTNESS -->
+    <section class="tab-panel" id="tab-robustness">
+      <section class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">04 / ROBUSTNESS</div><h2>压力测试</h2><p>测试折上模拟随机缺失、高斯噪声和尺度漂移；模型与校准器保持不变。</p></div>
+          <span class="tag ok">Δ vs clean</span>
+        </div>
+        <img class="figure" src="{{FIG_ROBUSTNESS}}" alt="Robustness curves">
+        <div class="table-wrap" style="margin-top:16px">
           <table>
             <thead><tr><th>场景</th><th>AUROC</th><th>ΔAUROC</th><th>ECE</th><th>ΔECE</th></tr></thead>
-            <tbody>{{STRESS_ROWS}}</tbody>
-          </table>
-          <p class="small">Δ 为相对干净测试集的变化；负值表示性能下降。</p>
-        </figure>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-kicker">07 · EXPLAINABILITY</div>
-      <h2>特征重要性</h2>
-      <div class="figure-grid">
-        <figure class="full">{{FIG_IMPORTANCE}}<figcaption>图 6　基于 AUROC 的置换重要性（测试折上的平均下降，误差棒为折间标准差）。</figcaption></figure>
-      </div>
-      <p class="small">置换重要性反映“模型在当前数据上的依赖”，不等同于因果效应；相关特征之间可能出现重要性分摊。</p>
-    </section>
-
-    <section>
-      <div class="section-kicker">08 · RECOMMENDATIONS</div>
-      <h2>改进建议</h2>
-      <ol class="recommendations">{{RECOMMENDATIONS}}</ol>
-    </section>
-
-    <section>
-      <div class="section-kicker">09 · DATA & METHOD</div>
-      <h2>数据、模型与审计口径</h2>
-      <div class="grid-2">
-        <div>
-          <table>
-            <tbody>{{DATA_ROWS}}</tbody>
+            <tbody id="stress-body"></tbody>
           </table>
         </div>
-        <div>
-          <table>
-            <tbody>{{PROTOCOL_ROWS}}</tbody>
-          </table>
-        </div>
-      </div>
-      <div class="callout" style="margin-top:16px">{{CAVEAT}}</div>
+      </section>
+      <section class="card">
+        <div class="eyebrow">WHAT TO WATCH</div>
+        <h2>排序稳定，概率未必稳定</h2>
+        <p class="lead">AUROC 主要反映排序；ECE 反映概率尺度。缺失或噪声可能只轻微改变 AUROC，却显著推高 ECE。临床决策直接使用概率，因此“排序没变”不等于“模型还能用”。压力测试不能替代外部验证；它只回答“在当前模拟扰动下是否明显脆弱”。</p>
+      </section>
     </section>
+
+    <!-- ======================================================= EXPLAINABILITY -->
+    <section class="tab-panel" id="tab-explainability">
+      <section class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">05 / EXPLAINABILITY</div><h2>置换重要性</h2><p>打乱某个特征后 AUROC 的平均下降；反映模型依赖，不是因果效应。</p></div>
+          <span class="tag ok">permutation</span>
+        </div>
+        <div class="importance-grid">
+          <div><img class="figure" src="{{FIG_IMPORTANCE}}" alt="Permutation importance"></div>
+          <div id="importance-list"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="eyebrow">CAVEAT</div>
+        <h2>特征重要性不能替代公平性审计</h2>
+        <p class="lead">一个特征对总体模型贡献很小，不代表模型在该特征划分的群体上没有差异。偏差可以通过相关特征、标签定义或样本构成进入模型；只有把指标按群体拆分，才能看见这些差异。置换重要性也会在相关特征之间分摊，并可能出现负值（随机波动），不应解释为“保护因素”。</p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>MedTrust v{{VERSION}} · MIT License · 研究原型，不构成临床决策依据。</span>
+      <span><a href="https://github.com/chiyudeyunque/medtrust">github.com/chiyudeyunque/medtrust</a></span>
+    </footer>
   </main>
-
-  <div class="footer">
-    {{FOOTER}}
-  </div>
 </div>
+
+<div class="drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+  <div class="drawer-top"><span class="eyebrow">DIMENSION DETAIL</span><button class="drawer-close" id="drawer-close" type="button" aria-label="关闭">×</button></div>
+  <h2 id="drawer-title">—</h2>
+  <div class="drawer-grade-row"><span class="grade-badge" id="drawer-grade">—</span><span class="drawer-metric" id="drawer-metric"></span></div>
+  <p id="drawer-message"></p>
+  <div class="drawer-guidance"><h3>这意味着什么</h3><p id="drawer-guidance"></p></div>
+  <button class="btn btn-primary" id="drawer-goto" type="button">跳到相关页</button>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="chart-tooltip" id="chart-tooltip" hidden></div>
+
+<script id="report-data" type="application/json">{{DATA_JSON}}</script>
+<script>
+(() => {
+  "use strict";
+
+  const D = JSON.parse(document.getElementById("report-data").textContent);
+  const S = D.samples || { y: [], raw: [], calibrated: [], groups: {} };
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const NS = "http://www.w3.org/2000/svg";
+  const ATTR = D.attribute_labels || {};
+  const GROUP_LABELS = D.group_labels || {};
+  const state = { tab: "overview", prob: "calibrated", threshold: 0.5, group: "all", sortKey: "attribute", sortDir: 1 };
+  let groupOptions = [];
+  let rocCache = null;
+  let calCache = null;
+  let equityCache = null;
+  let lastFocus = null;
+
+  const fmt = (v, digits = 3) => (v === null || v === undefined || Number.isNaN(Number(v)) ? "—" : Number(v).toFixed(digits));
+  const pct = (v, digits = 1) => (v === null || v === undefined || Number.isNaN(Number(v)) ? "—" : (Number(v) * 100).toFixed(digits) + "%");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN; }
+
+  function wilson(k, n) {
+    if (!n) return [0, 0];
+    const z = 1.959963984540054, ph = k / n, denom = 1 + z * z / n;
+    const centre = (ph + z * z / (2 * n)) / denom;
+    const half = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / denom;
+    return [Math.max(0, centre - half), Math.min(1, centre + half)];
+  }
+
+  function auc(y, p) {
+    const pos = [], neg = [];
+    for (let i = 0; i < y.length; i++) (y[i] ? pos : neg).push(p[i]);
+    if (!pos.length || !neg.length) return null;
+    let c = 0;
+    for (const a of pos) for (const b of neg) c += a > b ? 1 : a === b ? 0.5 : 0;
+    return c / (pos.length * neg.length);
+  }
+
+  function binaryMetrics(y, p, t) {
+    let tp = 0, fp = 0, tn = 0, fn = 0;
+    for (let i = 0; i < y.length; i++) {
+      const pred = p[i] >= t;
+      if (y[i] && pred) tp++;
+      else if (y[i]) fn++;
+      else if (pred) fp++;
+      else tn++;
+    }
+    const n = y.length;
+    return {
+      n, tp, fp, tn, fn,
+      sensitivity: tp + fn ? tp / (tp + fn) : null,
+      specificity: tn + fp ? tn / (tn + fp) : null,
+      ppv: tp + fp ? tp / (tp + fp) : null,
+      npv: tn + fn ? tn / (tn + fn) : null,
+      alert: n ? (tp + fp) / n : null,
+      netbenefit: n ? tp / n - fp / n * (t / (1 - t)) : null,
+      prevalence: n ? (tp + fn) / n : null
+    };
+  }
+
+  function calibrationPoints(y, p, bins = 10) {
+    const pairs = y.map((v, i) => ({ y: v, p: p[i] })).sort((a, b) => a.p - b.p);
+    const out = [], n = pairs.length;
+    for (let b = 0; b < bins; b++) {
+      const start = Math.floor(b * n / bins), end = Math.floor((b + 1) * n / bins);
+      const chunk = pairs.slice(start, end);
+      if (!chunk.length) continue;
+      const nB = chunk.length, pred = mean(chunk.map((x) => x.p)), obs = mean(chunk.map((x) => x.y));
+      const ci = wilson(Math.round(obs * nB), nB);
+      out.push({ n: nB, pred, obs, lo: ci[0], hi: ci[1] });
+    }
+    return out;
+  }
+
+  function eceFrom(points, n) {
+    if (!n || !points.length) return null;
+    return points.reduce((acc, b) => acc + b.n / n * Math.abs(b.obs - b.pred), 0);
+  }
+
+  function brier(y, p) {
+    if (!y.length) return null;
+    return mean(y.map((v, i) => (p[i] - v) ** 2));
+  }
+
+  function rocPoints(y, p) {
+    const pairs = y.map((v, i) => ({ y: v, p: p[i] })).sort((a, b) => b.p - a.p);
+    const pos = y.reduce((a, b) => a + b, 0), neg = y.length - pos;
+    if (!pos || !neg) return [];
+    let tp = 0, fp = 0;
+    const out = [{ fpr: 0, tpr: 0, thr: 1 }];
+    for (let i = 0; i < pairs.length; i++) {
+      if (pairs[i].y) tp++; else fp++;
+      if (i === pairs.length - 1 || pairs[i].p !== pairs[i + 1].p) {
+        out.push({ fpr: fp / neg, tpr: tp / pos, thr: pairs[i].p });
+      }
+    }
+    out.push({ fpr: 1, tpr: 1, thr: 0 });
+    return out;
+  }
+
+  function buildGroupOptions() {
+    const out = [{ key: "all", label: "全部样本" }];
+    const seen = new Set();
+    (D.subgroups.rows || []).forEach((r) => {
+      const key = r.attribute + ":" + r.raw_group;
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ key, label: (ATTR[r.attribute] || r.attribute) + " · " + r.group, attribute: r.attribute, raw: r.raw_group });
+    });
+    if (out.length === 1 && S.groups) {
+      Object.keys(S.groups).forEach((attr) => {
+        const vals = [...new Set(S.groups[attr].map((v) => (v === null || v === undefined ? "缺失" : String(v))))];
+        vals.forEach((v) => out.push({ key: attr + ":" + v, label: (ATTR[attr] || attr) + " · " + ((GROUP_LABELS[attr] || {})[v] || v), attribute: attr, raw: v }));
+      });
+    }
+    return out;
+  }
+
+  function groupIndices(key) {
+    const all = [...Array((S.y || []).length).keys()];
+    if (key === "all") return all;
+    const cut = key.indexOf(":");
+    if (cut < 0) return all;
+    const attr = key.slice(0, cut), raw = key.slice(cut + 1);
+    const vals = S.groups[attr] || [];
+    return vals.map((v, i) => ((v === null || v === undefined ? "缺失" : String(v)) === raw ? i : -1)).filter((i) => i >= 0);
+  }
+
+  function getData() {
+    const idx = groupIndices(state.group);
+    const pAll = state.prob === "raw" ? S.raw : S.calibrated;
+    return { idx, y: idx.map((i) => S.y[i]), p: idx.map((i) => pAll[i]) };
+  }
+
+  function fillGroupSelects() {
+    const html = groupOptions.map((o) => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("");
+    ["group-select", "equity-group-select"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = html;
+      el.value = state.group;
+      el.disabled = groupOptions.length <= 1;
+    });
+  }
+
+  function syncSegmented() {
+    $$("[data-prob]").forEach((b) => b.classList.toggle("active", b.dataset.prob === state.prob));
+  }
+
+  function syncControls() {
+    const range = $("#threshold");
+    if (range) range.value = state.threshold;
+    $("#threshold-value").textContent = fmt(state.threshold, 2);
+    const pctVal = Math.round(((state.threshold - 0.05) / 0.90) * 100);
+    range.style.background = `linear-gradient(90deg, var(--teal) 0%, var(--teal) ${pctVal}%, #d9d2c3 ${pctVal}%, #d9d2c3 100%)`;
+    $$(".preset").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.t) - state.threshold) < 0.001));
+    ["group-select", "equity-group-select"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = state.group;
+    });
+    $$(".nav-item").forEach((b) => b.classList.remove("active"));
+    const activeNav = $(`.nav-item[data-tab="${state.tab}"]`);
+    if (activeNav) activeNav.classList.add("active");
+    $$(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === "tab-" + state.tab));
+    syncSegmented();
+  }
+
+  function setTab(tab, scroll = true) {
+    if (!["overview", "calibration", "equity", "robustness", "explainability"].includes(tab)) tab = "overview";
+    state.tab = tab;
+    syncControls();
+    syncURL();
+    if (tab === "calibration") drawCalibration();
+    if (tab === "equity") { drawEquity(); renderSubgroupTable(); }
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function syncURL() {
+    try {
+      const q = new URLSearchParams();
+      if (state.tab !== "overview") q.set("tab", state.tab);
+      if (state.prob !== "calibrated") q.set("p", state.prob);
+      if (Math.abs(state.threshold - 0.5) > 0.001) q.set("t", state.threshold.toFixed(2));
+      if (state.group !== "all") q.set("g", state.group);
+      const url = location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash;
+      history.replaceState(null, "", url);
+    } catch (e) { /* file:// can reject history updates */ }
+  }
+
+  function restoreState() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const tab = q.get("tab");
+      if (["overview", "calibration", "equity", "robustness", "explainability"].includes(tab)) state.tab = tab;
+      const p = q.get("p");
+      if (p === "raw" || p === "calibrated") state.prob = p;
+      if (q.has("t")) {
+        const t = Number(q.get("t"));
+        if (Number.isFinite(t)) state.threshold = Math.min(0.95, Math.max(0.05, t));
+      }
+      const g = q.get("g");
+      if (g && groupOptions.some((o) => o.key === g)) state.group = g;
+    } catch (e) { /* ignore malformed URLs */ }
+  }
+
+  // ------------------------------------------------------------- chart utils
+  function svgEl(tag, attrs = {}, text) {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function clearSvg(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+  function addSvg(svg, tag, attrs, text) { const el = svgEl(tag, attrs, text); svg.appendChild(el); return el; }
+
+  function drawGrid(svg, M, W, H, xLabel, yLabel) {
+    for (let i = 0; i <= 5; i++) {
+      const v = i / 5, x = M.l + v * (W - M.l - M.r), y = H - M.b - v * (H - M.t - M.b);
+      addSvg(svg, "line", { x1: M.l, y1: y, x2: W - M.r, y2: y, class: "grid-line" });
+      addSvg(svg, "line", { x1: x, y1: M.t, x2: x, y2: H - M.b, class: "grid-line" });
+      addSvg(svg, "text", { x: x, y: H - M.b + 16, "text-anchor": "middle", class: "chart-tick" }, v.toFixed(1));
+      addSvg(svg, "text", { x: M.l - 8, y: y + 3, "text-anchor": "end", class: "chart-tick" }, v.toFixed(1));
+    }
+    addSvg(svg, "line", { x1: M.l, y1: H - M.b, x2: W - M.r, y2: H - M.b, class: "axis-line" });
+    addSvg(svg, "line", { x1: M.l, y1: M.t, x2: M.l, y2: H - M.b, class: "axis-line" });
+    addSvg(svg, "text", { x: (M.l + W - M.r) / 2, y: H - 5, "text-anchor": "middle", class: "chart-label" }, xLabel);
+    addSvg(svg, "text", { x: 12, y: (M.t + H - M.b) / 2, "text-anchor": "middle", class: "chart-label", transform: `rotate(-90 12 ${(M.t + H - M.b) / 2})` }, yLabel);
+  }
+
+  function showTip(evt, html) {
+    const tip = $("#chart-tooltip");
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const pad = 14, vw = window.innerWidth, vh = window.innerHeight;
+    const r = tip.getBoundingClientRect();
+    let x = evt.clientX + pad, y = evt.clientY + pad;
+    if (x + r.width > vw - 8) x = evt.clientX - r.width - pad;
+    if (y + r.height > vh - 8) y = evt.clientY - r.height - pad;
+    tip.style.left = Math.max(8, x) + "px";
+    tip.style.top = Math.max(8, y) + "px";
+  }
+  function hideTip() { $("#chart-tooltip").hidden = true; }
+
+  function drawRoc() {
+    const svg = $("#roc-svg");
+    clearSvg(svg);
+    const W = 560, H = 340, M = { l: 52, r: 18, t: 18, b: 44 };
+    const { y, p } = getData();
+    const pts = rocPoints(y, p);
+    const m = binaryMetrics(y, p, state.threshold);
+    const x = (v) => M.l + v * (W - M.l - M.r);
+    const yy = (v) => H - M.b - v * (H - M.t - M.b);
+    if (!pts.length) {
+      rocCache = null;
+      addSvg(svg, "text", { x: W / 2, y: H / 2, "text-anchor": "middle", class: "chart-label" }, "该子群缺少阳性或阴性样本，无法计算 ROC");
+      return;
+    }
+    drawGrid(svg, M, W, H, "假阳性率（1 − 特异度）", "真阳性率（灵敏度）");
+    addSvg(svg, "line", { x1: x(0), y1: yy(0), x2: x(1), y2: yy(1), class: "roc-chance" });
+    const path = pts.map((pt, i) => `${i ? "L" : "M"}${x(pt.fpr).toFixed(2)} ${yy(pt.tpr).toFixed(2)}`).join(" ");
+    addSvg(svg, "path", { d: path, class: "roc-line" });
+    const mx = x(m.sensitivity === null ? 0 : (m.fp + m.tn ? m.fp / (m.fp + m.tn) : 0));
+    const my = yy(m.sensitivity === null ? 0 : m.sensitivity);
+    addSvg(svg, "circle", { cx: mx, cy: my, r: 7, class: "roc-marker" });
+    addSvg(svg, "text", { x: Math.min(W - M.r - 4, mx + 10), y: Math.max(M.t + 11, my - 10), class: "roc-label" }, `T=${fmt(state.threshold, 2)}`);
+    rocCache = { pts, m, W, H, M, x, y: yy };
+    const note = `当前工作点：灵敏度 ${pct(m.sensitivity)}，特异度 ${pct(m.specificity)}，阈值 ${fmt(state.threshold, 2)}。`;
+    $("#roc-note").textContent = note;
+    svg.onpointermove = (evt) => {
+      if (!rocCache) return;
+      const rect = svg.getBoundingClientRect();
+      const sx = (evt.clientX - rect.left) / rect.width * W;
+      const sy = (evt.clientY - rect.top) / rect.height * H;
+      let best = null, bd = Infinity;
+      for (const pt of rocCache.pts) {
+        const dx = rocCache.x(pt.fpr) - sx, dy = rocCache.y(pt.tpr) - sy, d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = pt; }
+      }
+      if (best && bd < 1100) showTip(evt, `<b>阈值 ${fmt(best.thr, 2)}</b><br>TPR ${fmt(best.tpr)}<br>FPR ${fmt(best.fpr)}`);
+      else hideTip();
+    };
+    svg.onpointerleave = hideTip;
+  }
+
+  function drawCalibration() {
+    const svg = $("#cal-svg");
+    clearSvg(svg);
+    const W = 560, H = 340, M = { l: 52, r: 18, t: 18, b: 44 };
+    const { y, p } = getData();
+    const pts = calibrationPoints(y, p, 10);
+    const x = (v) => M.l + v * (W - M.l - M.r);
+    const yy = (v) => H - M.b - v * (H - M.t - M.b);
+    drawGrid(svg, M, W, H, "平均预测风险", "实际事件率");
+    addSvg(svg, "line", { x1: x(0), y1: yy(0), x2: x(1), y2: yy(1), class: "roc-chance" });
+    if (!pts.length) {
+      calCache = null;
+      addSvg(svg, "text", { x: W / 2, y: H / 2, "text-anchor": "middle", class: "chart-label" }, "该子群样本不足，无法绘制可靠性图");
+      $("#cal-note").textContent = "样本不足。";
+      return;
+    }
+    const path = pts.map((b, i) => `${i ? "L" : "M"}${x(b.pred).toFixed(2)} ${yy(b.obs).toFixed(2)}`).join(" ");
+    addSvg(svg, "path", { d: path, class: "cal-line" });
+    pts.forEach((b) => {
+      addSvg(svg, "line", { x1: x(b.pred), y1: yy(b.lo), x2: x(b.pred), y2: yy(b.hi), class: "cal-ci" });
+      addSvg(svg, "circle", { cx: x(b.pred), cy: yy(b.obs), r: Math.max(3.5, Math.min(8, Math.sqrt(b.n) * 0.9)), class: "cal-point" });
+    });
+    calCache = { pts, W, H, M, x, y: yy };
+    const overall = state.group === "all" ? (D.overall[state.prob] || {}) : {};
+    const ece = state.group === "all" && overall.ece ? overall.ece.value : eceFrom(pts, y.length);
+    const rawP = groupIndices(state.group).map((i) => S.raw[i]);
+    const aucv = auc(y, rawP);
+    const bs = brier(y, p);
+    const slope = overall.calibration_slope ? overall.calibration_slope.value : null;
+    $("#cal-note").textContent = `ECE = ${fmt(ece)}；Brier = ${fmt(bs)}；AUROC（原始概率）= ${fmt(aucv)}。误差棒为 Wilson 95% 区间。`;
+    $("#cal-stats").innerHTML = [
+      ["ECE", fmt(ece), "越低越好；分箱平均偏差"],
+      ["Brier", fmt(bs), "概率评分，越低越好"],
+      ["AUROC（原始）", fmt(aucv), "排序能力，不随温度缩放改变"],
+      ["校准斜率", slope === null || slope === undefined ? "—" : fmt(slope), state.group === "all" ? "理想值 1；仅总体显示" : "子群未单独拟合"],
+      ["样本", String(y.length), `${y.reduce((a, b) => a + b, 0)} 个事件`]
+    ].map(([a, b, c]) => `<div class="stat-card"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("");
+    svg.onpointermove = (evt) => {
+      if (!calCache) return;
+      const rect = svg.getBoundingClientRect();
+      const sx = (evt.clientX - rect.left) / rect.width * W;
+      const sy = (evt.clientY - rect.top) / rect.height * H;
+      let best = null, bd = Infinity;
+      for (const b of calCache.pts) {
+        const dx = calCache.x(b.pred) - sx, dy = calCache.y(b.obs) - sy, d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = b; }
+      }
+      if (best && bd < 1100) showTip(evt, `<b>预测 ${fmt(best.pred)}</b><br>观察 ${fmt(best.obs)}<br>n=${best.n} · CI ${fmt(best.lo)}–${fmt(best.hi)}`);
+      else hideTip();
+    };
+    svg.onpointerleave = hideTip;
+    if (state.tab === "calibration") syncURL();
+  }
+
+  function drawEquity() {
+    const svg = $("#equity-svg");
+    if (!svg) return;
+    clearSvg(svg);
+    const rows = D.subgroups.rows || [];
+    if (!rows.length) {
+      svg.setAttribute("viewBox", "0 0 560 80");
+      addSvg(svg, "text", { x: 280, y: 40, "text-anchor": "middle", class: "chart-label" }, "未配置敏感属性");
+      return;
+    }
+    const W = 560, H = 70 + rows.length * 44;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const M = { l: 150, r: 68, t: 26, b: 38 };
+    const x = (v) => M.l + v * (W - M.l - M.r);
+    const pAll = state.prob === "raw" ? S.raw : S.calibrated;
+    const overall = binaryMetrics(S.y, pAll, state.threshold);
+    addSvg(svg, "line", { x1: M.l, y1: M.t, x2: M.l, y2: H - M.b, class: "axis-line" });
+    for (let i = 0; i <= 4; i++) {
+      const v = i / 4;
+      addSvg(svg, "line", { x1: x(v), y1: M.t, x2: x(v), y2: H - M.b, class: "grid-line" });
+      addSvg(svg, "text", { x: x(v), y: H - M.b + 17, "text-anchor": "middle", class: "chart-tick" }, v.toFixed(2));
+    }
+    addSvg(svg, "line", { x1: x(overall.sensitivity === null ? 0 : overall.sensitivity), y1: M.t, x2: x(overall.sensitivity === null ? 0 : overall.sensitivity), y2: H - M.b, class: "equity-baseline" });
+    const computed = [];
+    rows.forEach((r, i) => {
+      const key = r.attribute + ":" + r.raw_group;
+      const idx = groupIndices(key);
+      const y = idx.map((j) => S.y[j]), p = idx.map((j) => pAll[j]);
+      const m = binaryMetrics(y, p, state.threshold);
+      const sens = m.sensitivity === null ? 0 : m.sensitivity;
+      computed.push({ ...r, sensitivity: m.sensitivity });
+      const yPos = M.t + 26 + i * 44;
+      const label = (ATTR[r.attribute] || r.attribute) + ": " + r.group;
+      addSvg(svg, "text", { x: M.l - 12, y: yPos + 13, "text-anchor": "end", class: "equity-label" }, label.length > 18 ? label.slice(0, 17) + "…" : label);
+      const barAttrs = { x: M.l, y: yPos, width: Math.max(1, x(sens) - M.l), height: 20, rx: 5, class: "equity-bar" + (r.reliable ? "" : " low") };
+      if (key === state.group) { barAttrs.stroke = "#13211f"; barAttrs["stroke-width"] = 1.5; }
+      addSvg(svg, "rect", barAttrs);
+      addSvg(svg, "text", { x: x(sens) + 7, y: yPos + 14, class: "equity-value" }, pct(sens));
+    });
+    equityCache = { rows: computed, M, W, H, x };
+    $("#equity-note").textContent = `当前阈值 ${fmt(state.threshold, 2)}；虚线为总体灵敏度 ${pct(overall.sensitivity)}。`;
+    const maxGap = D.subgroups.max_sensitivity_gap;
+    const maxA = D.subgroups.max_auroc_gap;
+    const cls = maxGap > 0.15 ? "danger" : "";
+    $("#equity-summary").className = "callout " + cls;
+    $("#equity-summary").innerHTML = `<span class="eyebrow">MAX GAP</span><span class="big">${pct(maxGap)}</span><b>最大子群灵敏度差</b><p>最大 AUROC 差 ${fmt(maxA)}；最大 ECE 差 ${fmt(D.subgroups.max_ece_gap)}。固定阈值下的灵敏度差通常比 AUROC 差更接近患者实际受到的影响。</p>`;
+    svg.onpointermove = (evt) => {
+      if (!equityCache) return;
+      const rect = svg.getBoundingClientRect();
+      const sx = (evt.clientX - rect.left) / rect.width * W;
+      const sy = (evt.clientY - rect.top) / rect.height * H;
+      const i = Math.floor((sy - M.t - 16) / 44);
+      if (i >= 0 && i < equityCache.rows.length) {
+        const r = equityCache.rows[i];
+        showTip(evt, `<b>${esc((ATTR[r.attribute] || r.attribute) + " · " + r.group)}</b><br>灵敏度 ${pct(r.sensitivity)}<br>AUROC ${fmt(r.auroc)} · n=${r.n}`);
+      } else hideTip();
+    };
+    svg.onpointerleave = hideTip;
+  }
+
+  function renderHeader() {
+    $("#side-model").textContent = D.meta.model;
+    $("#side-dataset").textContent = D.meta.dataset;
+    $("#side-n").textContent = `${D.meta.n} / ${D.meta.events}`;
+    $("#side-time").textContent = String(D.meta.generated_at || "").replace("T", " ").slice(0, 16);
+    $("#meta-chips").innerHTML = [
+      D.meta.model, D.meta.dataset, `n=${D.meta.n}`, `events=${D.meta.events}`, `prevalence=${pct(D.meta.prevalence)}`, `seed=${D.meta.seed}`
+    ].map((x) => `<span class="chip">${esc(x)}</span>`).join("");
+    const overall = (D.trustcard && D.trustcard.overall) || "—";
+    const verdict = $("#verdict");
+    verdict.classList.remove("good", "warn", "bad");
+    if (overall.includes("暂不") || overall.includes("不可")) verdict.classList.add("bad");
+    else if (overall.includes("有条件") || overall.includes("证据不足")) verdict.classList.add("warn");
+    else verdict.classList.add("good");
+    $("#verdict-value").textContent = overall;
+    $("#verdict-grades").innerHTML = (D.trustcard.dimensions || []).map((d) => `<span class="mini-grade g-${esc(d.grade)}" title="${esc(d.label)}">${esc(d.grade)}</span>`).join("");
+  }
+
+  function renderTrustCards() {
+    const dims = D.trustcard.dimensions || [];
+    $("#trust-grid").innerHTML = dims.map((d, i) => {
+      const val = d.key === "utility" ? `${Math.round(d.metric_value)}/3` : fmt(d.metric_value);
+      return `<button class="score-card grade-${esc(d.grade)}" data-index="${i}" type="button" aria-label="${esc(d.label)}，等级 ${esc(d.grade)}，${esc(d.metric_label)} ${esc(val)}">
+        <span class="score-top"><span class="score-label">${esc(d.label)}</span><span class="grade-badge">${esc(d.grade)}</span></span>
+        <span class="score-value">${esc(val)}</span>
+        <span class="score-metric">${esc(d.metric_label)}</span>
+        <span class="score-message">${esc(d.message)}</span>
+        <span class="score-arrow">查看详情 →</span>
+      </button>`;
+    }).join("");
+    $$("#trust-grid .score-card").forEach((el) => el.addEventListener("click", () => openDrawer(Number(el.dataset.index))));
+  }
+
+  function renderFindings() {
+    const d = Object.fromEntries((D.trustcard.dimensions || []).map((x) => [x.key, x]));
+    const overall = D.overall.calibrated || {};
+    const raw = D.overall.raw || {};
+    const auroc = overall.auroc ? overall.auroc.value : null;
+    const ece = overall.ece ? overall.ece.value : null;
+    const slope = raw.calibration_slope ? raw.calibration_slope.value : null;
+    const gap = D.subgroups.max_sensitivity_gap;
+    const findings = [
+      [`整体 AUROC 为 <strong>${fmt(auroc)}</strong>，但公平维度为 <strong>${esc(d.equity ? d.equity.grade : "—")}</strong>；固定阈值下最大子群灵敏度差达到 <strong>${pct(gap)}</strong>。只看总体判别力会漏掉这个问题。`],
+      [`ECE 为 <strong>${fmt(ece)}</strong>，但校准斜率仅为 <strong>${fmt(slope)}</strong>；平均校准误差可能掩盖风险谱上的压缩。在本模型上，温度缩放几乎没有改善（ECE ${fmt(D.overall.raw.ece.value)} → ${fmt(D.overall.calibrated.ece.value)}，Brier ${fmt(D.overall.raw.brier.value)} → ${fmt(D.overall.calibrated.brier.value)}）。`],
+      [`在 0.2/0.3/0.4 三个参考阈值上，模型净获益均优于默认策略；但子群公平维度为 D，TrustCard 因此给出“<strong>${esc(D.trustcard.overall)}</strong>”。`]
+    ];
+    $("#findings").innerHTML = findings.map((f, i) => `<div class="finding"><span class="finding-num">0${i + 1}</span><p>${f[0]}</p></div>`).join("");
+  }
+
+  function renderRecommendations() {
+    $("#recommendations").innerHTML = (D.recommendations || []).map((r) => `<li>${esc(r)}</li>`).join("");
+  }
+
+  function renderStressTable() {
+    $("#stress-body").innerHTML = (D.stress || []).map((r) => {
+      const a = r.delta_auroc, e = r.delta_ece;
+      const ac = a < -0.001 ? "delta-neg" : a > 0.001 ? "delta-pos" : "delta-neutral";
+      const ec = e > 0.001 ? "delta-neg" : e < -0.001 ? "delta-pos" : "delta-neutral";
+      return `<tr><td>${esc(r.label)}</td><td>${fmt(r.auroc)}</td><td class="${ac}">${a > 0 ? "+" : ""}${fmt(a)}</td><td>${fmt(r.ece)}</td><td class="${ec}">${e > 0 ? "+" : ""}${fmt(e)}</td></tr>`;
+    }).join("");
+  }
+
+  function renderImportance() {
+    const rows = (D.importance || []).slice(0, 8);
+    const max = Math.max(...rows.map((x) => Number(x.importance_mean) || 0), 0.001);
+    $("#importance-list").innerHTML = `<div class="eyebrow" style="margin-bottom:8px">TOP FEATURES</div>` + rows.map((r) => {
+      const v = Number(r.importance_mean) || 0;
+      const w = Math.max(0, Math.min(100, v / max * 100));
+      return `<div class="imp-row"><span class="imp-name" title="${esc(r.feature)}">${esc(r.feature)}</span><span class="imp-track"><span class="imp-fill" style="width:${w}%"></span></span><span class="imp-value">${fmt(v)}</span></div>`;
+    }).join("");
+  }
+
+  function renderMethod() {
+    const m = D.meta;
+    const rows = [
+      ["数据集", m.dataset],
+      ["目标变量", m.target],
+      ["样本 / 事件", `${m.n} / ${m.events}（${pct(m.prevalence)}）`],
+      ["特征", `${(m.features || []).length} 个`],
+      ["排除变量", (m.excluded || []).join("、") || "无"],
+      ["敏感属性", (m.sensitive || []).map((x) => ATTR[x] || x).join("、") || "无"],
+      ["验证", `${m.n_splits} 折分层交叉验证`],
+      ["校准", `训练折内 ${(Number(m.calibration_fraction) * 100).toFixed(0)}% 校准集 + 温度缩放`],
+      ["Bootstrap", `${m.bootstrap} 次分层重采样`],
+      ["决策阈值", fmt(m.threshold, 2)],
+      ["随机种子", m.seed],
+      ["软件版本", `MedTrust ${m.version}`]
+    ];
+    $("#method-body").innerHTML = rows.map(([a, b]) => `<tr><th style="cursor:default;text-transform:none;letter-spacing:0">${esc(a)}</th><td style="text-align:left">${esc(b)}</td></tr>`).join("");
+  }
+
+  function renderSubgroupTable() {
+    const rows = (D.subgroups.rows || []).map((r) => {
+      const key = r.attribute + ":" + r.raw_group;
+      const idx = groupIndices(key);
+      const pAll = state.prob === "raw" ? S.raw : S.calibrated;
+      const y = idx.map((i) => S.y[i]), p = idx.map((i) => pAll[i]);
+      const m = binaryMetrics(y, p, state.threshold);
+      const cp = calibrationPoints(y, p, 10);
+      return { ...r, key, sensitivity: m.sensitivity, ece: eceFrom(cp, y.length) };
+    });
+    const key = state.sortKey, dir = state.sortDir;
+    rows.sort((a, b) => {
+      const va = a[key], vb = b[key];
+      if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+      return String(va).localeCompare(String(vb), "zh") * dir;
+    });
+    const cols = [
+      ["attribute", "属性"], ["group", "组别"], ["n", "n"], ["events", "事件"],
+      ["auroc", "AUROC (95% CI)"], ["sensitivity", "灵敏度"], ["ece", "ECE"], ["reliable", "可靠"]
+    ];
+    $("#subgroup-table thead").innerHTML = `<tr>${cols.map(([k, label]) => `<th data-sort="${k}" aria-sort="${state.sortKey === k ? (state.sortDir > 0 ? "ascending" : "descending") : "none"}">${label}${state.sortKey === k ? `<span class="sort-arrow">${state.sortDir > 0 ? "↑" : "↓"}</span>` : ""}</th>`).join("")}</tr>`;
+    $("#subgroup-body").innerHTML = rows.map((r) => {
+      const ci = r.auroc_low != null && r.auroc_high != null ? `${fmt(r.auroc)} (${fmt(r.auroc_low)}–${fmt(r.auroc_high)})` : fmt(r.auroc);
+      const selected = state.group === r.key ? " selected" : "";
+      const low = r.reliable ? "" : " low-evidence";
+      return `<tr class="${selected}${low}" data-key="${esc(r.key)}"><td>${esc(ATTR[r.attribute] || r.attribute)}</td><td>${esc(r.group)}</td><td>${r.n}</td><td>${r.events}</td><td>${ci}</td><td>${pct(r.sensitivity)}</td><td>${fmt(r.ece)}</td><td>${r.reliable ? '<span class="tag ok">是</span>' : '<span class="tag low">证据不足</span>'}</td></tr>`;
+    }).join("");
+  }
+
+  function renderThresholdTable() {
+    const el = $("#threshold-table");
+    if (!el) return;
+    const { y, p } = getData();
+    const current = Math.round(state.threshold * 100) / 100;
+    const thresholds = [...new Set([0.2, 0.3, 0.4, 0.5, 0.7, current])].sort((a, b) => a - b);
+    const rows = thresholds.map((t) => {
+      const m = binaryMetrics(y, p, t);
+      return { t, m };
+    });
+    el.innerHTML = `<div class="tradeoff-head"><span>阈值</span><span>灵敏度</span><span>特异度</span><span>PPV</span><span>净获益</span></div>` +
+      rows.map(({ t, m }) => `<div class="tradeoff-row${Math.abs(t - state.threshold) < 0.001 ? " active" : ""}"><span>${fmt(t, 2)}</span><span>${pct(m.sensitivity)}</span><span>${pct(m.specificity)}</span><span>${pct(m.ppv)}</span><span>${fmt(m.netbenefit)}</span></div>`).join("");
+  }
+
+  function updateMetrics() {
+    const { y, p } = getData();
+    const m = binaryMetrics(y, p, state.threshold);
+    const all = binaryMetrics(S.y, state.prob === "raw" ? S.raw : S.calibrated, state.threshold);
+    const tiles = [
+      ["sensitivity", m.sensitivity, all.sensitivity, true],
+      ["specificity", m.specificity, all.specificity, true],
+      ["ppv", m.ppv, all.ppv, true],
+      ["npv", m.npv, all.npv, true],
+      ["alert", m.alert, all.alert, null],
+      ["netbenefit", m.netbenefit, all.netbenefit, true]
+    ];
+    tiles.forEach(([key, value, base, higher]) => {
+      const el = $(`[data-metric="${key}"]`);
+      if (!el) return;
+      el.querySelector(".metric-value").textContent = key === "netbenefit" ? fmt(value) : pct(value);
+      const d = el.querySelector(".metric-delta");
+      if (state.group === "all" || base === null || value === null) {
+        d.textContent = state.group === "all" ? "总体" : "";
+        d.className = "metric-delta";
+      } else {
+        const diff = value - base;
+        d.textContent = `${diff >= 0 ? "+" : ""}${(diff * 100).toFixed(1)} pp vs 总体`;
+        d.className = "metric-delta " + (higher === null ? "" : (diff >= 0 ? "up" : "down"));
+      }
+    });
+    $("#tp").innerHTML = `${m.tp}<small>TP</small>`;
+    $("#fp").innerHTML = `${m.fp}<small>FP</small>`;
+    $("#tn").innerHTML = `${m.tn}<small>TN</small>`;
+    $("#fn").innerHTML = `${m.fn}<small>FN</small>`;
+    $("#threshold-value").textContent = fmt(state.threshold, 2);
+  }
+
+  function renderAll() {
+    updateMetrics();
+    renderThresholdTable();
+    drawRoc();
+    drawCalibration();
+    if (state.tab === "equity") { drawEquity(); renderSubgroupTable(); }
+    syncControls();
+    syncURL();
+  }
+
+  function openDrawer(index) {
+    const d = (D.trustcard.dimensions || [])[index];
+    if (!d) return;
+    lastFocus = document.activeElement;
+    $("#drawer-title").textContent = d.label;
+    $("#drawer-grade").className = "grade-badge g-" + d.grade;
+    $("#drawer-grade").textContent = d.grade;
+    const val = d.key === "utility" ? `${Math.round(d.metric_value)}/3` : fmt(d.metric_value);
+    $("#drawer-metric").textContent = `${d.metric_label} · ${val}`;
+    $("#drawer-message").textContent = d.message;
+    const guidance = {
+      discrimination: "AUROC 只反映排序能力，不能单独支持临床部署。请结合校准、子群和决策曲线一起判断。",
+      calibration: "ECE 是分箱后的平均偏差；请同时查看校准斜率、Brier 和可靠性图。温度缩放不改变排序，也不能修复子群差异。",
+      equity: "请检查子群样本量、标签质量和变量测量偏差。固定阈值下的灵敏度差可能比 AUROC 差更直接地影响患者。",
+      robustness: "压力测试衡量输入质量下降时的脆弱性，不能替代外部验证。缺失和噪声可能主要损害概率尺度，而不是排序。",
+      utility: "决策曲线说明模型在哪些阈值下优于默认策略；净获益为正不等于模型可以部署，仍需外部验证和公平性审查。"
+    };
+    $("#drawer-guidance").textContent = guidance[d.key] || d.message;
+    const goto = { discrimination: "overview", calibration: "calibration", equity: "equity", robustness: "robustness", utility: "overview" }[d.key] || "overview";
+    $("#drawer-goto").dataset.goto = goto;
+    const drawer = $("#drawer");
+    ["A", "B", "C", "D", "NA"].forEach((g) => drawer.classList.remove("grade-" + g));
+    drawer.classList.add("open", "grade-" + d.grade);
+    $("#drawer").setAttribute("aria-hidden", "false");
+    $("#drawer-overlay").hidden = false;
+    document.body.classList.add("no-scroll");
+    $("#drawer-close").focus();
+  }
+
+  function closeDrawer() {
+    $("#drawer").classList.remove("open");
+    $("#drawer").setAttribute("aria-hidden", "true");
+    $("#drawer-overlay").hidden = true;
+    document.body.classList.remove("no-scroll");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function showToast(text) {
+    const t = $("#toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  async function copySummary() {
+    const lines = [
+      "MedTrust 临床可信度档案",
+      `模型：${D.meta.model}`,
+      `数据集：${D.meta.dataset}（n=${D.meta.n}，events=${D.meta.events}）`,
+      `总体判断：${D.trustcard.overall}`,
+      `AUROC：${fmt(D.overall.calibrated.auroc.value)}`,
+      `ECE：${fmt(D.overall.raw.ece.value)} → ${fmt(D.overall.calibrated.ece.value)}`,
+      `最大子群灵敏度差：${pct(D.subgroups.max_sensitivity_gap)}`,
+      `最大 AUROC 下降：${fmt(D.trustcard.dimensions.find((d) => d.key === "robustness").metric_value)}`,
+      `报告：${location.href}`,
+      `仓库：${D.repo_url}`
+    ];
+    const text = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("审计摘要已复制");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("审计摘要已复制"); } catch (err) { showToast("复制失败，请手动选择文本"); }
+      ta.remove();
+    }
+  }
+
+  function init() {
+    groupOptions = buildGroupOptions();
+    renderHeader();
+    renderTrustCards();
+    renderFindings();
+    renderRecommendations();
+    renderStressTable();
+    renderImportance();
+    renderMethod();
+    fillGroupSelects();
+    restoreState();
+    syncSegmented();
+    renderAll();
+    setTab(state.tab, false);
+
+    $$(".nav-item").forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+    $("#threshold").addEventListener("input", (e) => { state.threshold = Number(e.target.value); renderAll(); });
+    $$(".preset").forEach((btn) => btn.addEventListener("click", () => { state.threshold = Number(btn.dataset.t); renderAll(); }));
+    $$("[data-prob]").forEach((btn) => btn.addEventListener("click", () => { state.prob = btn.dataset.prob; renderAll(); }));
+    ["group-select", "equity-group-select"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", (e) => { state.group = e.target.value; renderAll(); });
+    });
+    $("#subgroup-table").addEventListener("click", (e) => {
+      const th = e.target.closest("th[data-sort]");
+      if (th) {
+        const key = th.dataset.sort;
+        state.sortDir = state.sortKey === key ? -state.sortDir : 1;
+        state.sortKey = key;
+        renderSubgroupTable();
+        return;
+      }
+      const tr = e.target.closest("tr[data-key]");
+      if (tr) { state.group = tr.dataset.key; renderAll(); }
+    });
+    $("#drawer-close").addEventListener("click", closeDrawer);
+    $("#drawer-overlay").addEventListener("click", closeDrawer);
+    $("#drawer-goto").addEventListener("click", () => { const tab = $("#drawer-goto").dataset.goto; closeDrawer(); setTab(tab); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+    $("#copy-btn").addEventListener("click", copySummary);
+    $("#print-btn").addEventListener("click", () => window.print());
+    $("#drawer").addEventListener("click", (e) => e.stopPropagation());
+  }
+
+  init();
+})();
+</script>
 </body>
 </html>
-

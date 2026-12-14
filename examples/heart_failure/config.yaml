@@ -70,7 +70,8 @@ stress:
   gaussian: [0.1, 0.2]
 
 report:
-  title: "MedTrust 临床可信度档案：心力衰竭死亡风险"
+  title: "MedTrust 临床可信度档案"
+  subtitle: "心力衰竭死亡风险 · 五维可信性审计"
   output_dir: "../../reports/heart_failure"
 
 seed: 42

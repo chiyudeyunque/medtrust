@@ -78,9 +78,13 @@ def test_run_audit_writes_outputs(tmp_path):
     assert len(results["predictions"]["calibrated"]) == 240
     assert len(results["stress"]) == 2
     assert len(results["subgroups"]["rows"]) >= 4
+    assert "sex" in results["groups"]
     assert (out_dir / "report.html").exists()
     assert (out_dir / "results.json").exists()
     assert (out_dir / "figures" / "calibration.png").exists()
+    report_html = (out_dir / "report.html").read_text(encoding="utf-8")
+    assert "决策阈值探索器" in report_html
+    assert "report-data" in report_html
 
     payload = json.loads((out_dir / "results.json").read_text(encoding="utf-8"))
     assert payload["tool"]["name"] == "MedTrust"

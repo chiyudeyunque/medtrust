@@ -699,6 +699,10 @@ def run_audit(
     trustcard = build_trustcard(overall_raw, overall_cal, subgroups, stress_results, dca)
     recommendations = build_recommendations(overall_raw, overall_cal, subgroups, stress_results, trustcard)
 
+    group_payload = {
+        str(col): [None if pd.isna(value) else str(value) for value in groups[col].tolist()]
+        for col in groups.columns
+    }
     generated_at = datetime.now().astimezone().isoformat(timespec="seconds")
     results = {
         "tool": {"name": "MedTrust", "version": __version__},
@@ -721,6 +725,7 @@ def run_audit(
         "recommendations": recommendations,
         "predictions": {"raw": oof_raw.tolist(), "calibrated": oof_cal.tolist()},
         "target": y.tolist(),
+        "groups": group_payload,
     }
 
     out_dir = Path(output_dir or config.report.get("output_dir", "reports/audit"))
